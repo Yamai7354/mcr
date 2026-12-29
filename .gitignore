@@ -1,0 +1,26 @@
+# Local configuration and generated state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.sqlite*
+*.jsonl
+*.log
+.venv/
+__pycache__/
+.pytest_cache/
+.pytest_tmp/
+.ruff_cache/
+dist/
+build/
+.cursor/
+.jira/
+.research/
+notebooks/
+.experiments/*
+!.experiments/MCR-034/
+.experiments/MCR-034/*
+!.experiments/MCR-034/openrouter.toml

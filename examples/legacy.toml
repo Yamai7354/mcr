@@ -1,0 +1,19 @@
+# Executable Phase 3 / 3.5 legacy perception. Arrival commits. Attention optional.
+[instance]
+id = "ana"
+perception = "legacy"
+
+[modules]
+"memory.interstitial" = "on"
+"memory.consolidation" = "on"
+"memory.working" = "on"
+"perception.interpretation" = "on"
+
+[budget]
+inference_calls = 4
+
+[services.decide]
+location = "local"
+driver = "systemone"
+endpoint = "http://127.0.0.1:8090/v1"
+model = "fixture"

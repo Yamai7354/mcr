@@ -1,0 +1,50 @@
+[instance]
+id = "ana"
+
+[modules]
+"field.latent" = "on"
+"identity.dispositions" = "on"
+"identity.metacognition" = "on"
+"identity.others" = "on"
+"identity.self" = "on"
+"identity.style" = "on"
+"memory.consolidation" = "on"
+"memory.interstitial" = "on"
+"memory.working" = "on"
+"perception.interpretation" = "on"
+"recall.cued" = "on"
+"recall.reconstruct" = "on"
+"recall.spreading" = "on"
+"relations.links" = "on"
+"resources.elastic" = "on"
+"similarity.lexical" = "on"
+"thinking.appraisal" = "on"
+"thinking.deliberation" = "on"
+"thinking.initiation" = "on"
+"thinking.motivation" = "on"
+"thinking.recombination" = "on"
+"thinking.reflection" = "on"
+
+[budget]
+inference_calls = 4
+
+[permissions]
+cloud = ["generate"]
+
+[services.decide]
+location = "local"
+driver = "systemone"
+endpoint = "http://127.0.0.1:8090/v1"
+model_env = "DECIDE_MODEL"
+slots = 4
+
+[services.generate]
+location = "cloud"
+driver = "openai-compatible"
+endpoint_env = "OPENROUTER_BASE_URL"
+model_env = "OPENROUTER_MODEL"
+key_env = "OPENROUTER_API_KEY"
+max_output_tokens = 1024
+timeout_seconds = 90
+slots = 1
+reasoning_effort = "none"

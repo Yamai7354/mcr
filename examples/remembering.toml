@@ -1,0 +1,30 @@
+# An instance that fades, finds patterns, keeps exceptions, recalls them and groups what it lives
+# through. It needs no model.
+[instance]
+id = "keeper"
+on_correction = "persist"    # what was learned stays after a correction, or "withdraw"
+
+[memory]
+layout = "regions"           # or "pool", "spaces"
+commitments = "kept"         # or "reminded", "forgettable"
+context = 12                 # recalled records one decision may see
+
+[modules]
+"memory.interstitial" = "on"
+"memory.consolidation" = "on"
+"memory.working" = "on"
+"similarity.lexical" = "on"
+"relations.links" = "on"
+"recall.cued" = "on"
+"recall.spreading" = "on"
+"field.latent" = "on"         # leave out to compare without the field
+
+# To compare by meaning instead of words, replace similarity.lexical with similarity.embedding,
+# allow inference calls, and name a server that is already running.
+# [budget]
+# inference_calls = 8
+# [services.embed]
+# location = "local"
+# driver = "openai-compatible"
+# endpoint = "http://127.0.0.1:8801/v1"
+# model = "google/embeddinggemma-2"

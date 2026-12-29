@@ -1,0 +1,3 @@
+# The smallest instance: the core with no optional modules.
+[instance]
+id = "plain"

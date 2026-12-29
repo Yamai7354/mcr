@@ -1,0 +1,26 @@
+# An instance that reads plain words with a decision model already running on this machine.
+[instance]
+id = "reader"
+
+[modules]
+"perception.interpretation" = "on"
+
+[budget]
+inference_calls = 4
+
+[services.decide]
+location = "local"
+driver = "systemone"
+endpoint = "http://127.0.0.1:8090/v1"
+model = "d3-flash-Artemis"
+slots = 4
+
+# To use a service on the internet instead, replace the table above with this one and allow it.
+# [permissions]
+# cloud = ["decide"]
+# [services.decide]
+# location = "cloud"
+# driver = "openai-compatible"
+# endpoint_env = "OPENROUTER_BASE_URL"
+# key_env = "OPENROUTER_API_KEY"
+# model_env = "OPENROUTER_MODEL"

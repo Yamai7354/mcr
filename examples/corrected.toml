@@ -1,0 +1,33 @@
+# Corrected perception foundation. Sensory input waits for attention. No paid calls.
+[instance]
+id = "ana"
+perception = "sensory"
+
+[modules]
+"perception.attention" = "on"
+"perception.segments" = "on"
+"perception.interpretation" = "on"
+"perception.discovery" = "on"
+"memory.exceptions" = "on"
+"memory.interstitial" = "on"
+"memory.consolidation" = "on"
+"memory.working" = "on"
+"resources.pressure" = "on"
+
+[budget]
+inference_calls = 4
+
+[services.decide]
+location = "local"
+driver = "systemone"
+endpoint = "http://127.0.0.1:8090/v1"
+model = "fixture"
+
+[services.generate]
+location = "local"
+driver = "openai-compatible"
+endpoint = "http://127.0.0.1:8801/v1"
+model = "fixture"
+
+[settings."perception.attention"]
+compete = true

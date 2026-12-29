@@ -1,0 +1,65 @@
+# Integrated Phase 4 profile. Every new mechanism is switchable. Offline fixtures only.
+[instance]
+id = "ana"
+perception = "sensory"
+
+[modules]
+"field.latent" = "on"
+"identity.dispositions" = "on"
+"identity.metacognition" = "on"
+"identity.others" = "on"
+"identity.self" = "on"
+"identity.style" = "on"
+"memory.consolidation" = "on"
+"memory.elastic" = "on"
+"memory.exceptions" = "on"
+"memory.interstitial" = "on"
+"memory.working" = "on"
+"perception.attention" = "on"
+"perception.discovery" = "on"
+"perception.interpretation" = "on"
+"perception.segments" = "on"
+"recall.cued" = "on"
+"recall.reconstruct" = "on"
+"recall.spreading" = "on"
+"relations.links" = "on"
+"resources.artificial" = "on"
+"resources.elastic" = "on"
+"resources.pressure" = "on"
+"resources.sleep" = "on"
+"similarity.lexical" = "on"
+"thinking.appraisal" = "on"
+"thinking.deliberation" = "on"
+"thinking.impulses" = "on"
+"thinking.initiation" = "on"
+"thinking.motivation" = "on"
+"thinking.motives" = "on"
+"thinking.recombination" = "on"
+"thinking.reflection" = "on"
+"thinking.settling" = "on"
+
+[budget]
+inference_calls = 4
+
+[services.decide]
+location = "local"
+driver = "systemone"
+endpoint = "http://127.0.0.1:8090/v1"
+model = "fixture"
+
+[services.generate]
+location = "local"
+driver = "openai-compatible"
+endpoint = "http://127.0.0.1:8801/v1"
+model = "fixture"
+
+[settings."perception.attention"]
+compete = true
+
+[settings."field.latent"]
+relations = "weighted"
+geometry = "closeness"
+
+[settings."resources.artificial"]
+kind = "quiet"
+seed = 1

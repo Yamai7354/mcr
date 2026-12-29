@@ -1,0 +1,11 @@
+# An instance that marks what it attended to, segments experience, and still keeps the audit.
+# It needs no model. Leave perception.attention out to admit every observation on arrival.
+[instance]
+id = "ana"
+
+[modules]
+"perception.attention" = "on"
+"perception.segments" = "on"
+"memory.interstitial" = "on"
+"memory.consolidation" = "on"
+"memory.working" = "on"

@@ -1,0 +1,44 @@
+# Standalone verification. Host supplies recorded responses, no automatic network calls.
+[instance]
+id = "ana"
+
+[modules]
+"field.latent" = "on"
+"identity.dispositions" = "on"
+"identity.metacognition" = "on"
+"identity.others" = "on"
+"identity.self" = "on"
+"identity.style" = "on"
+"memory.consolidation" = "on"
+"memory.interstitial" = "on"
+"memory.working" = "on"
+"perception.attention" = "on"
+"perception.interpretation" = "on"
+"perception.segments" = "on"
+"recall.cued" = "on"
+"recall.reconstruct" = "on"
+"recall.spreading" = "on"
+"relations.links" = "on"
+"resources.elastic" = "on"
+"similarity.lexical" = "on"
+"thinking.appraisal" = "on"
+"thinking.deliberation" = "on"
+"thinking.initiation" = "on"
+"thinking.motivation" = "on"
+"thinking.recombination" = "on"
+"thinking.reflection" = "on"
+
+[budget]
+inference_calls = 4
+
+[services.decide]
+location = "local"
+driver = "systemone"
+endpoint = "http://127.0.0.1:8090/v1"
+model = "fixture"
+
+[services.generate]
+location = "local"
+driver = "openai-compatible"
+endpoint = "http://127.0.0.1:8801/v1"
+model = "fixture"

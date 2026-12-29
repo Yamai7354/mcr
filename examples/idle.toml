@@ -1,0 +1,18 @@
+# An instance that asks for time of its own. It wanders through its memories, returns to thoughts
+# it could not finish, and declines when nothing is worth the time. It needs no model.
+# Something must grant the time: run a Pacer beside it, or answer the requests yourself.
+[instance]
+id = "daydreamer"
+
+[modules]
+"similarity.lexical" = "on"
+"recall.cued" = "on"
+"relations.links" = "on"
+"recall.spreading" = "on"
+"thinking.motivation" = "on"
+"thinking.initiation" = "on"
+
+[settings."thinking.initiation"]
+rest_minutes = 10
+wander_every_hours = 6
+most_in_a_row = 5

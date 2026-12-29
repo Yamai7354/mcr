@@ -1,0 +1,29 @@
+# An instance that keeps ideas until they are useful, works out what to say, and looks for
+# assumptions that several expectations shared. Without the two modules that need a text model,
+# it still parks ideas, brings them back and offers the ones it was given in full.
+[instance]
+id = "thinker"
+
+[modules]
+"similarity.lexical" = "on"
+"recall.cued" = "on"
+"thinking.appraisal" = "on"
+"thinking.motivation" = "on"
+"thinking.deliberation" = "on"    # needs "generate"
+"thinking.reflection" = "on"      # needs "generate"
+
+[budget]
+inference_calls = 2
+
+[permissions]
+cloud = ["generate"]
+
+[services.generate]
+location = "cloud"
+driver = "openai-compatible"
+endpoint_env = "OPENROUTER_BASE_URL"
+key_env = "OPENROUTER_API_KEY"
+model_env = "OPENROUTER_MODEL"
+reasoning_effort = "low"          # reflection can otherwise think until it is cut off
+max_output_tokens = 12000
+timeout_seconds = 240
